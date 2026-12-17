@@ -1,0 +1,5 @@
+@* Ô tìm kiếm dùng chung cho các trang danh mục *@
+<form method="get" class="tim-kiem">
+    <i class="bi bi-search"></i>
+    <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="@(ViewData["GoiY"] ?? "Tìm kiếm...")" />
+</form>

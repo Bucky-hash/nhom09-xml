@@ -1,0 +1,67 @@
+@model DangNhapVM
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - Quản lý kho hàng</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="trang-dang-nhap">
+    <div class="dn-trai">
+        <div class="d-flex align-items-center gap-3">
+            <span class="brand-logo"><i class="bi bi-box-seam"></i></span>
+            <div><b class="text-white">QUẢN LÝ KHO HÀNG</b><div class="small">Đồ án môn Công nghệ XML · Nhóm 09</div></div>
+        </div>
+        <div>
+            <h1 class="mb-4">Quản lý hàng hóa, nhập - xuất - tồn kho trên nền dữ liệu XML</h1>
+            <div class="the-tinh-nang"><i class="bi bi-filetype-xml"></i><div>Dữ liệu lưu trong các file XML, thao tác bằng DOM &amp; XPath</div></div>
+            <div class="the-tinh-nang"><i class="bi bi-shield-check"></i><div>Mọi thay đổi đều được kiểm tra hợp lệ theo lược đồ XSD</div></div>
+            <div class="the-tinh-nang"><i class="bi bi-file-earmark-richtext"></i><div>Báo cáo, phiếu in hiển thị lên trình duyệt bằng XSLT</div></div>
+            <div class="the-tinh-nang"><i class="bi bi-database"></i><div>Đồng bộ hai chiều với CSDL SQL Server</div></div>
+        </div>
+        <div class="small">Trường ĐH Sư phạm Kỹ thuật – Đại học Đà Nẵng</div>
+    </div>
+    <div class="dn-phai">
+        <div class="hop-dang-nhap">
+            <h2 class="fw-bold mb-1">Đăng nhập</h2>
+            <p class="text-secondary mb-4">Nhập tài khoản được cấp để vào hệ thống.</p>
+            <form asp-action="DangNhap" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                <div class="mb-3">
+                    <label asp-for="TenDangNhap" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+                        <input asp-for="TenDangNhap" class="form-control" autofocus placeholder="vd: admin" />
+                    </div>
+                    <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="MatKhau" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+                        <input asp-for="MatKhau" class="form-control" placeholder="••••••" />
+                    </div>
+                    <span asp-validation-for="MatKhau" class="text-danger"></span>
+                </div>
+                <button class="btn btn-chinh w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập</button>
+            </form>
+            <div class="mt-4 p-3 rounded small" style="background:#f3f5f8">
+                <b>Tài khoản dùng thử</b><br />
+                Quản trị: <code>admin</code> / <code>admin123</code><br />
+                Nhân viên: <code>thukho</code> / <code>123456</code>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<partial name="_ValidationScriptsPartial" />
+</body>
+</html>

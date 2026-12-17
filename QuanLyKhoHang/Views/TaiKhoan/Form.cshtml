@@ -1,0 +1,41 @@
+@model TaiKhoanFormVM
+@{
+    ViewData["Title"] = Model.LaSua ? "Sửa tài khoản" : "Tạo tài khoản";
+    ViewData["MoTa"] = "Dữ liệu được kiểm tra theo TaiKhoan.xsd trước khi ghi vào TaiKhoan.xml";
+}
+<div class="the" style="max-width:640px">
+    <div class="the-than">
+        <form asp-action="@(Model.LaSua ? "Sua" : "Them")" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3">
+                <label asp-for="TaiKhoan.TenDangNhap" class="form-label"></label>
+                <input asp-for="TaiKhoan.TenDangNhap" class="form-control" readonly="@Model.LaSua" />
+                <span asp-validation-for="TaiKhoan.TenDangNhap" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TaiKhoan.MaNV" class="form-label"></label>
+                <select asp-for="TaiKhoan.MaNV" asp-items="ViewBag.NhanVien" class="form-select">
+                    <option value="">-- Chọn nhân viên --</option>
+                </select>
+                <span asp-validation-for="TaiKhoan.MaNV" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TaiKhoan.Quyen" class="form-label"></label>
+                <select asp-for="TaiKhoan.Quyen" class="form-select">
+                    <option value="NhanVien">Nhân viên kho</option>
+                    <option value="Admin">Quản trị (Admin)</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MatKhau" class="form-label">@(Model.LaSua ? "Đặt lại mật khẩu (để trống nếu không đổi)" : "Mật khẩu")</label>
+                <input asp-for="MatKhau" class="form-control" />
+                <span asp-validation-for="MatKhau" class="text-danger"></span>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-chinh"><i class="bi bi-check2 me-1"></i>Lưu</button>
+                <a asp-action="Index" class="btn btn-light ms-2">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

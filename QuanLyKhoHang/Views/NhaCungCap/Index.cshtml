@@ -1,0 +1,35 @@
+@model List<NhaCungCap>
+@{
+    ViewData["Title"] = "Nhà cung cấp";
+    ViewData["MoTa"] = "Dữ liệu: App_Data/XML/NhaCungCap.xml";
+    ViewData["GoiY"] = "Tìm theo mã, tên, địa chỉ, điện thoại...";
+}
+<div class="the">
+    <div class="the-dau">
+        <partial name="_TimKiem" />
+        <div class="d-flex gap-2">
+            <a asp-controller="BaoCao" asp-action="NhaCungCap" asp-route-tuKhoa="@ViewBag.TuKhoa" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Xem bằng XSLT</a>
+            <a asp-action="Them" class="btn btn-chinh"><i class="bi bi-plus-lg me-1"></i>Thêm nhà cung cấp</a>
+        </div>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>Mã</th><th>Tên nhà cung cấp</th><th>Địa chỉ</th><th>Điện thoại</th><th>Email</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td class="ma">@n.MaNCC</td>
+                <td class="fw-semibold">@n.TenNCC</td>
+                <td class="text-secondary">@n.DiaChi</td>
+                <td>@n.SoDienThoai</td>
+                <td>@n.Email</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Sua" asp-route-id="@n.MaNCC" class="btn btn-sm btn-icon btn-outline-secondary" title="Sửa"><i class="bi bi-pencil"></i></a>
+                    <partial name="_XoaNut" model='("Xoa", n.MaNCC, "nhà cung cấp " + n.TenNCC)' />
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-secondary py-4">Không có dữ liệu.</td></tr> }
+        </tbody>
+    </table>
+</div>

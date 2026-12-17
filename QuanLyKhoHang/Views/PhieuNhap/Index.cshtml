@@ -1,0 +1,46 @@
+@model List<PhieuNhap>
+@{
+    ViewData["Title"] = "Phiếu nhập kho";
+    ViewData["MoTa"] = "PhieuNhap.xml + ChiTietPhieuNhap.xml — lọc ngày bằng XPath translate(NgayNhap,'-','')";
+    bool laAdmin = User.IsInRole("Admin");
+}
+<div class="the">
+    <div class="the-dau">
+        <form method="get" class="d-flex gap-2 flex-wrap align-items-end">
+            <div><label class="form-label small mb-1">Từ ngày</label><input type="date" name="tuNgay" value="@(((DateTime?)ViewBag.TuNgay)?.ToString("yyyy-MM-dd"))" class="form-control" /></div>
+            <div><label class="form-label small mb-1">Đến ngày</label><input type="date" name="denNgay" value="@(((DateTime?)ViewBag.DenNgay)?.ToString("yyyy-MM-dd"))" class="form-control" /></div>
+            <div><label class="form-label small mb-1">Nhà cung cấp</label>
+                <select name="maNCC" asp-items="ViewBag.NhaCungCap" class="form-select" style="width:240px"><option value="">-- Tất cả --</option></select>
+            </div>
+            <button class="btn btn-outline-secondary"><i class="bi bi-funnel"></i> Lọc</button>
+            <a asp-action="Index" class="btn btn-light">Bỏ lọc</a>
+        </form>
+        <a asp-action="Tao" class="btn btn-chinh"><i class="bi bi-plus-lg me-1"></i>Lập phiếu nhập</a>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>Số phiếu</th><th>Ngày nhập</th><th>Nhà cung cấp</th><th>Người lập</th><th class="so">Số mặt hàng</th><th class="so">Tổng tiền</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td class="ma"><a asp-action="ChiTiet" asp-route-id="@p.MaPN">@p.MaPN</a></td>
+                <td>@p.NgayNhap.ToString("dd/MM/yyyy")</td>
+                <td class="fw-semibold">@p.TenNCC</td>
+                <td>@p.TenNV</td>
+                <td class="so">@p.ChiTiet.Count</td>
+                <td class="so fw-semibold">@p.TongTien.ToString("N0") đ</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="ChiTiet" asp-route-id="@p.MaPN" class="btn btn-sm btn-icon btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
+                    <a asp-controller="BaoCao" asp-action="PhieuNhap" asp-route-id="@p.MaPN" target="_blank" class="btn btn-sm btn-icon btn-outline-secondary" title="In phiếu (XSLT)"><i class="bi bi-printer"></i></a>
+                    @if (laAdmin) { <partial name="_XoaNut" model='("Xoa", p.MaPN, "phiếu nhập " + p.MaPN + " (tồn kho sẽ được trừ lại)")' /> }
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-secondary py-4">Không có phiếu nhập nào.</td></tr> }
+        </tbody>
+        @if (Model.Count > 0)
+        {
+            <tfoot><tr class="fw-bold"><td colspan="5" class="text-end">Tổng @Model.Count phiếu</td><td class="so">@Model.Sum(p => p.TongTien).ToString("N0") đ</td><td></td></tr></tfoot>
+        }
+    </table>
+</div>

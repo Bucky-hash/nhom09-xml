@@ -1,0 +1,125 @@
+@model TrangChuVM
+@{
+    ViewData["Title"] = "Trang chủ";
+    ViewData["MoTa"] = "Tổng quan tình hình kho hàng tháng " + DateTime.Today.ToString("MM/yyyy");
+    decimal maxGiaTri = Model.TonTheoLoai.Count > 0 ? Model.TonTheoLoai.Max(t => t.GiaTri) : 1;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="o-so">
+            <div class="bieu-tuong bt-lam"><i class="bi bi-boxes"></i></div>
+            <div>
+                <div class="nhan-o">Mặt hàng trong kho</div>
+                <div class="gia-tri">@Model.TongMatHang</div>
+                <div class="phu">Tổng số lượng tồn: @Model.TongSoLuongTon.ToString("N0")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="o-so">
+            <div class="bieu-tuong bt-tim"><i class="bi bi-cash-stack"></i></div>
+            <div>
+                <div class="nhan-o">Giá trị hàng tồn</div>
+                <div class="gia-tri">@Model.TongGiaTriTon.ToString("N0") đ</div>
+                <div class="phu">@Model.SoNhaCungCap nhà cung cấp</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="o-so">
+            <div class="bieu-tuong bt-xanh"><i class="bi bi-box-arrow-in-down"></i></div>
+            <div>
+                <div class="nhan-o">Nhập trong tháng</div>
+                <div class="gia-tri">@Model.GiaTriNhapThang.ToString("N0") đ</div>
+                <div class="phu">@Model.SoPhieuNhapThang phiếu nhập</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="o-so">
+            <div class="bieu-tuong bt-cam"><i class="bi bi-box-arrow-up"></i></div>
+            <div>
+                <div class="nhan-o">Xuất trong tháng</div>
+                <div class="gia-tri">@Model.GiaTriXuatThang.ToString("N0") đ</div>
+                <div class="phu">@Model.SoPhieuXuatThang phiếu xuất</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="the h-100">
+            <div class="the-dau">
+                <h2><i class="bi bi-exclamation-triangle text-warning me-1"></i> Hàng sắp hết (tồn ≤ mức tối thiểu)</h2>
+                <a asp-controller="HangHoa" asp-action="Index" asp-route-sapHet="true" class="small">Xem tất cả</a>
+            </div>
+            <table class="table bang">
+                <thead><tr><th>Mã</th><th>Tên hàng</th><th>Loại</th><th class="so">Tồn</th><th class="so">Tối thiểu</th></tr></thead>
+                <tbody>
+                @foreach (var h in Model.HangSapHet)
+                {
+                    <tr>
+                        <td class="ma">@h.MaHang</td>
+                        <td>@h.TenHang</td>
+                        <td class="text-secondary">@h.TenLoai</td>
+                        <td class="so"><span class="nhan nhan-do">@h.SoLuongTon @h.DonViTinh</span></td>
+                        <td class="so">@h.MucTonToiThieu</td>
+                    </tr>
+                }
+                @if (Model.HangSapHet.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center text-secondary py-4">Không có mặt hàng nào sắp hết.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-pie-chart me-1"></i> Giá trị tồn theo loại hàng</h2></div>
+            <div class="the-than">
+                @foreach (var t in Model.TonTheoLoai)
+                {
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span><b>@t.TenLoai</b> <span class="text-secondary">· @t.SoMatHang mặt hàng · @t.SoLuong.ToString("N0") đơn vị</span></span>
+                            <span class="fw-semibold">@t.GiaTri.ToString("N0") đ</span>
+                        </div>
+                        <div class="thanh"><span style="width:@((t.GiaTri / maxGiaTri * 100).ToString("0.#", CultureInfo.InvariantCulture))%"></span></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="the">
+            <div class="the-dau">
+                <h2><i class="bi bi-clock-history me-1"></i> Hoạt động nhập - xuất gần đây</h2>
+                <div class="d-flex gap-2">
+                    <a asp-controller="PhieuNhap" asp-action="Tao" class="btn btn-sm btn-chinh"><i class="bi bi-plus-lg"></i> Lập phiếu nhập</a>
+                    <a asp-controller="PhieuXuat" asp-action="Tao" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus-lg"></i> Lập phiếu xuất</a>
+                </div>
+            </div>
+            <table class="table bang">
+                <thead><tr><th>Loại</th><th>Số phiếu</th><th>Ngày</th><th>Nhà cung cấp / Nơi nhận</th><th class="so">Tổng tiền</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var h in Model.HoatDongGanDay)
+                {
+                    <tr>
+                        <td><span class="nhan @(h.Loai == "Nhập" ? "nhan-xanh" : "nhan-vang")">@h.Loai</span></td>
+                        <td class="ma">@h.Ma</td>
+                        <td>@h.Ngay.ToString("dd/MM/yyyy")</td>
+                        <td>@h.DoiTac</td>
+                        <td class="so">@h.TongTien.ToString("N0") đ</td>
+                        <td class="text-end">
+                            <a asp-controller="@(h.Loai == "Nhập" ? "PhieuNhap" : "PhieuXuat")" asp-action="ChiTiet" asp-route-id="@h.Ma" class="small">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

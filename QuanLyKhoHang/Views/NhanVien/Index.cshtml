@@ -1,0 +1,37 @@
+@model List<NhanVien>
+@{
+    ViewData["Title"] = "Nhân viên";
+    ViewData["MoTa"] = "Dữ liệu: App_Data/XML/NhanVien.xml";
+    ViewData["GoiY"] = "Tìm theo mã, họ tên, chức vụ, điện thoại...";
+}
+<div class="the">
+    <div class="the-dau">
+        <partial name="_TimKiem" />
+        <div class="d-flex gap-2">
+            <a asp-controller="BaoCao" asp-action="NhanVien" asp-route-tuKhoa="@ViewBag.TuKhoa" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Xem bằng XSLT</a>
+            <a asp-action="Them" class="btn btn-chinh"><i class="bi bi-plus-lg me-1"></i>Thêm nhân viên</a>
+        </div>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>Mã NV</th><th>Họ tên</th><th>Giới tính</th><th>Ngày sinh</th><th>Điện thoại</th><th>Địa chỉ</th><th>Chức vụ</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td class="ma">@n.MaNV</td>
+                <td class="fw-semibold">@n.HoTen</td>
+                <td>@n.GioiTinh</td>
+                <td>@n.NgaySinh.ToString("dd/MM/yyyy")</td>
+                <td>@n.SoDienThoai</td>
+                <td class="text-secondary">@n.DiaChi</td>
+                <td><span class="nhan nhan-lam">@n.ChucVu</span></td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Sua" asp-route-id="@n.MaNV" class="btn btn-sm btn-icon btn-outline-secondary" title="Sửa"><i class="bi bi-pencil"></i></a>
+                    <partial name="_XoaNut" model='("Xoa", n.MaNV, "nhân viên " + n.HoTen)' />
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-secondary py-4">Không có dữ liệu.</td></tr> }
+        </tbody>
+    </table>
+</div>

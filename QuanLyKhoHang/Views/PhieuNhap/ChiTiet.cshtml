@@ -1,0 +1,41 @@
+@model PhieuNhap
+@{
+    ViewData["Title"] = "Phiếu nhập " + Model.MaPN;
+    ViewData["MoTa"] = "Chi tiết phiếu nhập kho";
+}
+<div class="the">
+    <div class="the-dau">
+        <h2><i class="bi bi-box-arrow-in-down me-1"></i> PHIẾU NHẬP KHO — <span class="ma">@Model.MaPN</span></h2>
+        <div class="d-flex gap-2">
+            <a asp-controller="BaoCao" asp-action="PhieuNhap" asp-route-id="@Model.MaPN" target="_blank" class="btn btn-chinh"><i class="bi bi-printer me-1"></i>In phiếu (XSLT)</a>
+            <a asp-action="Index" class="btn btn-light">Danh sách</a>
+        </div>
+    </div>
+    <div class="the-than">
+        <div class="row g-3 mb-2">
+            <div class="col-md-3"><div class="text-secondary small">Ngày nhập</div><b>@Model.NgayNhap.ToString("dd/MM/yyyy")</b></div>
+            <div class="col-md-4"><div class="text-secondary small">Nhà cung cấp</div><b>@Model.TenNCC</b> <span class="ma">(@Model.MaNCC)</span></div>
+            <div class="col-md-3"><div class="text-secondary small">Người lập</div><b>@Model.TenNV</b></div>
+            <div class="col-md-2"><div class="text-secondary small">Ghi chú</div>@Model.GhiChu</div>
+        </div>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>#</th><th>Mã hàng</th><th>Tên hàng</th><th>ĐVT</th><th class="so">Số lượng</th><th class="so">Đơn giá nhập</th><th class="so">Thành tiền</th></tr></thead>
+        <tbody>
+        @{ int stt = 1; }
+        @foreach (var c in Model.ChiTiet)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td class="ma">@c.MaHang</td>
+                <td>@c.TenHang</td>
+                <td>@c.DonViTinh</td>
+                <td class="so">@c.SoLuong</td>
+                <td class="so">@c.DonGiaNhap.ToString("N0")</td>
+                <td class="so fw-semibold">@c.ThanhTien.ToString("N0")</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot><tr><td colspan="6" class="text-end fw-bold">TỔNG CỘNG</td><td class="so tong-tien">@Model.TongTien.ToString("N0") đ</td></tr></tfoot>
+    </table>
+</div>

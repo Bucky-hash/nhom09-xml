@@ -1,0 +1,69 @@
+@model PhieuNhapFormVM
+@{
+    ViewData["Title"] = "Lập phiếu nhập kho";
+    ViewData["MoTa"] = "Lưu đồng thời PhieuNhap.xml, ChiTietPhieuNhap.xml và cộng tồn trong HangHoa.xml";
+    var dsHang = (List<HangHoa>)ViewBag.HangHoa;
+}
+<form asp-action="Tao" method="post">
+    <div asp-validation-summary="All" class="alert alert-danger py-2"></div>
+    <div class="the mb-3">
+        <div class="the-dau"><h2>Thông tin phiếu</h2></div>
+        <div class="the-than">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="NgayNhap" class="form-label"></label>
+                    <input asp-for="NgayNhap" class="form-control" />
+                    <span asp-validation-for="NgayNhap" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MaNCC" class="form-label"></label>
+                    <select asp-for="MaNCC" asp-items="ViewBag.NhaCungCap" class="form-select"><option value="">-- Chọn nhà cung cấp --</option></select>
+                    <span asp-validation-for="MaNCC" class="text-danger"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="GhiChu" class="form-label"></label>
+                    <input asp-for="GhiChu" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="the">
+        <div class="the-dau">
+            <h2>Danh sách hàng nhập</h2>
+            <button type="button" id="them-dong" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus-lg"></i> Thêm dòng</button>
+        </div>
+        <table class="table bang bang-dong" id="bang-dong" data-loai="nhap">
+            <thead><tr><th style="width:50px">#</th><th>Mặt hàng</th><th style="width:130px">Số lượng</th><th style="width:170px">Đơn giá nhập</th><th class="so" style="width:160px">Thành tiền</th><th style="width:50px"></th></tr></thead>
+            <tbody>
+            @for (int i = 0; i < Model.Dong.Count; i++)
+            {
+                <tr>
+                    <td class="stt text-center">@(i + 1)</td>
+                    <td>
+                        <select name="Dong[@i].MaHang" class="form-select">
+                            <option value="">-- Chọn hàng --</option>
+                            @foreach (var h in dsHang)
+                            {
+                                <option value="@h.MaHang" data-gia="@((h.DonGia * 0.8m).ToString("0", CultureInfo.InvariantCulture))" data-ton="@h.SoLuongTon" data-dvt="@h.DonViTinh" selected="@(h.MaHang == Model.Dong[i].MaHang)">@h.MaHang - @h.TenHang</option>
+                            }
+                        </select>
+                        <small class="ton text-secondary"></small>
+                    </td>
+                    <td><input name="Dong[@i].SoLuong" type="number" min="1" value="@Model.Dong[i].SoLuong" class="form-control o-sl" /></td>
+                    <td><input name="Dong[@i].DonGia" type="number" min="0" step="1000" value="@(Model.Dong[i].DonGia == 0 ? "" : Model.Dong[i].DonGia.ToString("0", CultureInfo.InvariantCulture))" class="form-control o-gia" /></td>
+                    <td class="so thanh-tien">0</td>
+                    <td><button type="button" class="btn btn-sm btn-icon btn-outline-danger xoa-dong"><i class="bi bi-x-lg"></i></button></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <div class="the-than d-flex justify-content-between align-items-center border-top">
+            <div><a asp-action="Index" class="btn btn-light">Hủy</a></div>
+            <div class="d-flex align-items-center gap-4">
+                <div>Tổng tiền: <span id="tong-tien" class="tong-tien">0 đ</span></div>
+                <button class="btn btn-chinh px-4"><i class="bi bi-check2 me-1"></i>Lưu phiếu nhập</button>
+            </div>
+        </div>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

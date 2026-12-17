@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Xem file " + ViewBag.TenFile;
+    ViewData["MoTa"] = ViewBag.Loai switch { "xsd" => "Lược đồ XML Schema (App_Data/XSD)", "xslt" => "Bảng định kiểu XSLT (App_Data/XSLT)", _ => "File dữ liệu XML (App_Data/XML)" };
+    string loai = ViewBag.Loai;
+    string id = Context.Request.RouteValues["id"]?.ToString() ?? Context.Request.Query["id"].ToString();
+}
+<div class="the">
+    <div class="the-dau">
+        <h2><i class="bi bi-file-earmark-code me-1"></i> @ViewBag.TenFile</h2>
+        <div class="d-flex gap-2">
+            @if (loai != "xslt")
+            {
+                <a asp-action="XemFile" asp-route-id="@id" asp-route-loai="@(loai == "xml" ? "xsd" : "xml")" class="btn btn-sm btn-outline-secondary">Xem file @(loai == "xml" ? "XSD" : "XML") tương ứng</a>
+                <a asp-action="TaiFile" asp-route-id="@id" asp-route-loai="@loai" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Tải về</a>
+            }
+            <a asp-action="Index" class="btn btn-sm btn-light">Quay lại</a>
+        </div>
+    </div>
+    <div class="the-than">
+        <pre class="ma-nguon" id="ma-nguon">@ViewBag.NoiDung</pre>
+    </div>
+</div>
+@section Scripts {
+<script>
+    // Tô màu cú pháp XML đơn giản (một lượt quét để không tô lại phần đã tô)
+    const pre = document.getElementById('ma-nguon');
+    const esc = pre.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    pre.innerHTML = esc.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?|&lt;\?)([\w:.-]+)|([\w:.-]+)=("[^"]*")/g,
+        (m, cmt, mo, the, ten, gt) => cmt ? `<span class="c">${cmt}</span>`
+            : mo ? `${mo}<span class="t">${the}</span>`
+            : `<span class="a">${ten}</span>=<span class="v">${gt}</span>`);
+</script>
+}

@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Báo cáo XSLT";
+    ViewData["MoTa"] = "Dữ liệu XML được biến đổi bằng các file XSLT (App_Data/XSLT) và hiển thị trên tab trình duyệt mới";
+    var dsPN = (List<PhieuNhap>)ViewBag.PhieuNhap;
+    var dsPX = (List<PhieuXuat>)ViewBag.PhieuXuat;
+}
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-clipboard-data me-1"></i> Báo cáo tồn kho</h2><span class="ma">BaoCaoTonKho.xslt</span></div>
+            <form asp-action="TonKho" method="get" target="_blank" class="the-than">
+                <p class="text-secondary small">Nhóm theo loại hàng (xsl:for-each + xsl:sort), tính tổng giá trị bằng template đệ quy, đánh dấu hàng sắp hết (xsl:choose).</p>
+                <div class="row g-2">
+                    <div class="col-md-6"><input name="tuKhoa" class="form-control" placeholder="Từ khóa (mã / tên hàng)" /></div>
+                    <div class="col-md-6"><select name="maLoai" asp-items="ViewBag.Loai" class="form-select"><option value="">-- Tất cả loại --</option></select></div>
+                </div>
+                <div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="sapHet" value="true" id="cbSapHet" /><label class="form-check-label" for="cbSapHet">Chỉ hàng sắp hết</label></div>
+                <button class="btn btn-chinh mt-3"><i class="bi bi-box-arrow-up-right me-1"></i>Xem báo cáo</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-graph-up-arrow me-1"></i> Thống kê nhập - xuất - tồn</h2><span class="ma">ThongKeNhapXuat.xslt</span></div>
+            <form asp-action="NhapXuat" method="get" target="_blank" class="the-than">
+                <p class="text-secondary small">Dùng xsl:key để ghép chi tiết phiếu với phiếu, lọc theo kỳ bằng tham số xsl:param, cộng dồn bằng sum().</p>
+                <div class="row g-2">
+                    <div class="col-md-6"><label class="form-label small">Từ ngày</label><input type="date" name="tuNgay" class="form-control" value="@DateTime.Today.AddMonths(-2).ToString("yyyy-MM-01")" /></div>
+                    <div class="col-md-6"><label class="form-label small">Đến ngày</label><input type="date" name="denNgay" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+                </div>
+                <button class="btn btn-chinh mt-3"><i class="bi bi-box-arrow-up-right me-1"></i>Xem thống kê</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-receipt me-1"></i> In phiếu nhập / phiếu xuất</h2><span class="ma">InPhieuNhap / InPhieuXuat.xslt</span></div>
+            <div class="the-than">
+                <form asp-action="PhieuNhap" method="get" target="_blank" class="d-flex gap-2 mb-3">
+                    <select name="id" class="form-select">@foreach (var p in dsPN) { <option value="@p.MaPN">@p.MaPN — @p.NgayNhap.ToString("dd/MM/yyyy")</option> }</select>
+                    <button class="btn btn-outline-secondary text-nowrap"><i class="bi bi-printer me-1"></i>Phiếu nhập</button>
+                </form>
+                <form asp-action="PhieuXuat" method="get" target="_blank" class="d-flex gap-2">
+                    <select name="id" class="form-select">@foreach (var p in dsPX) { <option value="@p.MaPX">@p.MaPX — @p.NgayXuat.ToString("dd/MM/yyyy") — @p.NoiNhan</option> }</select>
+                    <button class="btn btn-outline-secondary text-nowrap"><i class="bi bi-printer me-1"></i>Phiếu xuất</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-list-ul me-1"></i> Danh sách - tìm kiếm hiển thị trình duyệt</h2></div>
+            <div class="the-than">
+                <form asp-action="NhaCungCap" method="get" target="_blank" class="d-flex gap-2 mb-3">
+                    <input name="tuKhoa" class="form-control" placeholder="Tìm nhà cung cấp (để trống = tất cả)" />
+                    <button class="btn btn-outline-secondary text-nowrap"><i class="bi bi-truck me-1"></i>Nhà cung cấp</button>
+                </form>
+                @if (User.IsInRole("Admin"))
+                {
+                    <form asp-action="NhanVien" method="get" target="_blank" class="d-flex gap-2">
+                        <input name="tuKhoa" class="form-control" placeholder="Tìm nhân viên (để trống = tất cả)" />
+                        <button class="btn btn-outline-secondary text-nowrap"><i class="bi bi-people me-1"></i>Nhân viên</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

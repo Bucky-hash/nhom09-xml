@@ -1,0 +1,57 @@
+@model List<HangHoa>
+@{
+    ViewData["Title"] = "Hàng hóa";
+    ViewData["MoTa"] = "Dữ liệu: App_Data/XML/HangHoa.xml — tìm kiếm bằng XPath contains()";
+}
+<div class="the">
+    <div class="the-dau">
+        <form method="get" class="d-flex gap-2 flex-wrap align-items-center">
+            <div class="tim-kiem">
+                <i class="bi bi-search"></i>
+                <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Tìm theo mã hoặc tên hàng..." />
+            </div>
+            <select name="maLoai" asp-items="ViewBag.Loai" class="form-select" style="width:200px" onchange="this.form.submit()">
+                <option value="">-- Tất cả loại --</option>
+            </select>
+            <div class="form-check ms-1">
+                <input class="form-check-input" type="checkbox" name="sapHet" value="true" id="sapHet" @(ViewBag.SapHet == true ? "checked" : "") onchange="this.form.submit()" />
+                <label class="form-check-label" for="sapHet">Chỉ hàng sắp hết</label>
+            </div>
+        </form>
+        <div class="d-flex gap-2">
+            <a asp-controller="BaoCao" asp-action="TonKho" asp-route-tuKhoa="@ViewBag.TuKhoa" asp-route-maLoai="@ViewBag.MaLoai" asp-route-sapHet="@ViewBag.SapHet" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Báo cáo XSLT</a>
+            <a asp-action="Them" class="btn btn-chinh"><i class="bi bi-plus-lg me-1"></i>Thêm hàng</a>
+        </div>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>Mã hàng</th><th>Tên hàng</th><th>Loại</th><th>ĐVT</th><th class="so">Đơn giá</th><th class="so">Tồn kho</th><th class="so">Giá trị tồn</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td class="ma">@h.MaHang</td>
+                <td class="fw-semibold">@h.TenHang</td>
+                <td><span class="nhan nhan-lam">@h.TenLoai</span></td>
+                <td>@h.DonViTinh</td>
+                <td class="so">@h.DonGia.ToString("N0")</td>
+                <td class="so">
+                    @if (h.SapHet) { <span class="nhan nhan-do" title="Mức tối thiểu: @h.MucTonToiThieu">@h.SoLuongTon</span> }
+                    else { <b>@h.SoLuongTon</b> }
+                </td>
+                <td class="so">@h.GiaTriTon.ToString("N0")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Sua" asp-route-id="@h.MaHang" class="btn btn-sm btn-icon btn-outline-secondary" title="Sửa"><i class="bi bi-pencil"></i></a>
+                    <partial name="_XoaNut" model='("Xoa", h.MaHang, "mặt hàng " + h.TenHang)' />
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-secondary py-4">Không tìm thấy mặt hàng phù hợp.</td></tr> }
+        </tbody>
+        @if (Model.Count > 0)
+        {
+            <tfoot>
+                <tr class="fw-bold"><td colspan="5" class="text-end">Tổng (@Model.Count mặt hàng)</td><td class="so">@Model.Sum(h => h.SoLuongTon).ToString("N0")</td><td class="so">@Model.Sum(h => h.GiaTriTon).ToString("N0")</td><td></td></tr>
+            </tfoot>
+        }
+    </table>
+</div>

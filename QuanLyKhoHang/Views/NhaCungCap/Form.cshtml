@@ -1,0 +1,44 @@
+@model NhaCungCap
+@{
+    bool laSua = ViewBag.LaSua == true;
+    ViewData["Title"] = laSua ? "Sửa nhà cung cấp" : "Thêm nhà cung cấp";
+    ViewData["MoTa"] = "Dữ liệu được kiểm tra theo NhaCungCap.xsd trước khi ghi vào NhaCungCap.xml";
+}
+<div class="the" style="max-width:820px">
+    <div class="the-than">
+        <form asp-action="@(laSua ? "Sua" : "Them")" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="MaNCC" class="form-label"></label>
+                    <input asp-for="MaNCC" class="form-control" readonly />
+                </div>
+                <div class="col-md-9">
+                    <label asp-for="TenNCC" class="form-label"></label>
+                    <input asp-for="TenNCC" class="form-control" />
+                    <span asp-validation-for="TenNCC" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="DiaChi" class="form-label"></label>
+                    <input asp-for="DiaChi" class="form-control" />
+                    <span asp-validation-for="DiaChi" class="text-danger"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="SoDienThoai" class="form-label"></label>
+                    <input asp-for="SoDienThoai" class="form-control" />
+                    <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                </div>
+                <div class="col-md-7">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-chinh"><i class="bi bi-check2 me-1"></i>Lưu</button>
+                <a asp-action="Index" class="btn btn-light ms-2">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

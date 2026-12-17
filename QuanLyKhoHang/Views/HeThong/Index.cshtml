@@ -1,0 +1,101 @@
+@model HeThongVM
+@{
+    ViewData["Title"] = "Dữ liệu XML & CSDL";
+    ViewData["MoTa"] = "Kiểm tra hợp lệ XML theo XSD và đồng bộ dữ liệu giữa file XML với SQL Server";
+}
+@if (Model.TieuDeKetQua != null)
+{
+    bool ok = Model.ChiTietLoi.Count == 0;
+    <div class="alert @(ok ? "alert-success" : "alert-danger")">
+        <b><i class="bi @(ok ? "bi-check-circle-fill" : "bi-x-octagon-fill") me-1"></i>@Model.TieuDeKetQua</b>
+        @if (Model.KetQua.Count > 0)
+        {
+            <div class="mt-2 small">@string.Join(" · ", Model.KetQua.Select(k => $"{k.Bang}: {k.SoBanGhi} bản ghi"))</div>
+        }
+        @if (!ok)
+        {
+            <ul class="mb-0 mt-2 small">@foreach (var l in Model.ChiTietLoi) { <li>@l</li> }</ul>
+        }
+    </div>
+}
+<div class="row g-3">
+    <div class="col-12">
+        <div class="the">
+            <div class="the-dau">
+                <h2><i class="bi bi-filetype-xml me-1"></i> Các file dữ liệu XML (App_Data/XML)</h2>
+                <span class="small text-secondary">Kiểm tra: well-formed + hợp lệ theo XSD (XmlReader, ValidationType.Schema)</span>
+            </div>
+            <table class="table bang">
+                <thead><tr><th>File XML</th><th>Lược đồ</th><th class="so">Bản ghi</th><th class="so">Kích thước</th><th>Cập nhật</th><th>Kết quả</th><th class="text-end">Xem</th></tr></thead>
+                <tbody>
+                @foreach (var f in Model.CacFile)
+                {
+                    <tr>
+                        <td class="fw-semibold">@(f.Bang.Ten).xml</td>
+                        <td class="text-secondary">@(f.Bang.Ten).xsd</td>
+                        <td class="so">@f.SoBanGhi</td>
+                        <td class="so">@((f.KichThuoc / 1024.0).ToString("0.0")) KB</td>
+                        <td class="small">@f.SuaLuc?.ToString("dd/MM HH:mm")</td>
+                        <td>
+                            @if (f.HopLe) { <span class="nhan nhan-xanh"><i class="bi bi-check2"></i> Hợp lệ</span> }
+                            else { <span class="nhan nhan-do" title="@string.Join("\n", f.Loi)"><i class="bi bi-x"></i> @f.Loi.Count lỗi</span> }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="XemFile" asp-route-id="@f.Bang.Ten" asp-route-loai="xml" class="btn btn-sm btn-outline-secondary">XML</a>
+                            <a asp-action="XemFile" asp-route-id="@f.Bang.Ten" asp-route-loai="xsd" class="btn btn-sm btn-outline-secondary">XSD</a>
+                        </td>
+                    </tr>
+                    @if (!f.HopLe)
+                    {
+                        <tr><td colspan="7" class="small text-danger bg-light">@foreach (var l in f.Loi) { <div>• @l</div> }</td></tr>
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-database me-1"></i> Cơ sở dữ liệu SQL Server</h2></div>
+            <div class="the-than">
+                <div class="small text-secondary mb-1">Chuỗi kết nối (appsettings.json)</div>
+                <code class="d-block small mb-3" style="word-break:break-all">@Model.ChuoiKetNoi</code>
+                <form asp-action="KiemTraKetNoi" method="post"><button class="btn btn-outline-secondary w-100"><i class="bi bi-plug me-1"></i>Kiểm tra kết nối</button></form>
+                @if (Model.KetNoiDuoc == true)
+                {
+                    <div class="alert alert-success small mt-3 mb-0"><b>Kết nối thành công.</b><br />@string.Join(" · ", Model.SoDongCsdl.Select(k => $"{k.Bang}: {k.SoBanGhi}"))</div>
+                }
+                else if (Model.KetNoiDuoc == false)
+                {
+                    <div class="alert alert-danger small mt-3 mb-0"><b>Không kết nối được.</b><br />@Model.LoiKetNoi</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-arrow-down-up me-1"></i> Đồng bộ dữ liệu</h2></div>
+            <div class="the-than">
+                <form asp-action="TaoXml" method="post" onsubmit="return confirm('Ghi đè toàn bộ file XML bằng dữ liệu trong SQL Server?');">
+                    <button class="btn btn-chinh w-100 mb-1"><i class="bi bi-database-down me-1"></i>Database → XML</button>
+                    <div class="small text-secondary mb-3">SELECT … FOR XML PATH('HangHoa'), ROOT('DanhSachHangHoa'), sau đó kiểm tra XSD rồi mới ghi file.</div>
+                </form>
+                <form asp-action="CapNhatCsdl" method="post" onsubmit="return confirm('Xóa dữ liệu cũ và nạp lại CSDL từ các file XML?');">
+                    <button class="btn btn-outline-primary w-100 mb-1"><i class="bi bi-database-up me-1"></i>XML → Database</button>
+                    <div class="small text-secondary">Kiểm tra XSD, xóa dữ liệu cũ rồi INSERT … SELECT từ @@x.nodes() / value() trong 1 transaction.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="the h-100">
+            <div class="the-dau"><h2><i class="bi bi-file-code me-1"></i> File XSLT</h2></div>
+            <div class="the-than d-flex flex-wrap gap-2">
+                @foreach (var x in new[] { "Common", "BaoCaoTonKho", "ThongKeNhapXuat", "InPhieuNhap", "InPhieuXuat", "DanhSachNhaCungCap", "DanhSachNhanVien" })
+                {
+                    <a asp-action="XemFile" asp-route-id="@x" asp-route-loai="xslt" class="btn btn-sm btn-light border">@(x).xslt</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

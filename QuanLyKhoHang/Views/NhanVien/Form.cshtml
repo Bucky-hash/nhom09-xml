@@ -1,0 +1,58 @@
+@model NhanVien
+@{
+    bool laSua = ViewBag.LaSua == true;
+    ViewData["Title"] = laSua ? "Sửa nhân viên" : "Thêm nhân viên";
+    ViewData["MoTa"] = "Dữ liệu được kiểm tra theo NhanVien.xsd trước khi ghi vào NhanVien.xml";
+}
+<div class="the" style="max-width:820px">
+    <div class="the-than">
+        <form asp-action="@(laSua ? "Sua" : "Them")" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label asp-for="MaNV" class="form-label"></label>
+                    <input asp-for="MaNV" class="form-control" readonly />
+                </div>
+                <div class="col-md-9">
+                    <label asp-for="HoTen" class="form-label"></label>
+                    <input asp-for="HoTen" class="form-control" />
+                    <span asp-validation-for="HoTen" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="GioiTinh" class="form-label"></label>
+                    <select asp-for="GioiTinh" class="form-select">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                    </select>
+                    <span asp-validation-for="GioiTinh" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NgaySinh" class="form-label"></label>
+                    <input asp-for="NgaySinh" class="form-control" />
+                    <span asp-validation-for="NgaySinh" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="SoDienThoai" class="form-label"></label>
+                    <input asp-for="SoDienThoai" class="form-control" />
+                    <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="DiaChi" class="form-label"></label>
+                    <input asp-for="DiaChi" class="form-control" />
+                    <span asp-validation-for="DiaChi" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ChucVu" class="form-label"></label>
+                    <input asp-for="ChucVu" class="form-control" list="dsChucVu" />
+                    <datalist id="dsChucVu"><option value="Quản lý kho" /><option value="Thủ kho" /><option value="Nhân viên kho" /><option value="Kế toán kho" /></datalist>
+                    <span asp-validation-for="ChucVu" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-chinh"><i class="bi bi-check2 me-1"></i>Lưu</button>
+                <a asp-action="Index" class="btn btn-light ms-2">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

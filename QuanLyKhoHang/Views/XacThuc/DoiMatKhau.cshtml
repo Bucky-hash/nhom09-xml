@@ -1,0 +1,30 @@
+@model DoiMatKhauVM
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+    ViewData["MoTa"] = "Mật khẩu mới được băm SHA-256 trước khi ghi vào TaiKhoan.xml";
+}
+<div class="the" style="max-width:520px">
+    <div class="the-than">
+        <form asp-action="DoiMatKhau" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3">
+                <label asp-for="MatKhauCu" class="form-label"></label>
+                <input asp-for="MatKhauCu" class="form-control" />
+                <span asp-validation-for="MatKhauCu" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MatKhauMoi" class="form-label"></label>
+                <input asp-for="MatKhauMoi" class="form-control" />
+                <span asp-validation-for="MatKhauMoi" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="XacNhan" class="form-label"></label>
+                <input asp-for="XacNhan" class="form-control" />
+                <span asp-validation-for="XacNhan" class="text-danger"></span>
+            </div>
+            <button class="btn btn-chinh"><i class="bi bi-check2 me-1"></i>Lưu mật khẩu</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-light ms-2">Hủy</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,20 @@
+@if (TempData["ThanhCong"] is string tc)
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex gap-2 align-items-start" role="alert">
+        <i class="bi bi-check-circle-fill mt-1"></i><div>@tc</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <div class="d-flex gap-2"><i class="bi bi-exclamation-triangle-fill mt-1"></i><b>@loi</b></div>
+        @if (TempData["LoiChiTiet"] is string ct)
+        {
+            <ul class="mb-0 mt-2 small">
+                @foreach (var d in ct.Split('\n')) { <li>@d</li> }
+            </ul>
+        }
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}

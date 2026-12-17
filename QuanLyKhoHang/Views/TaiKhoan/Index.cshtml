@@ -1,0 +1,32 @@
+@model List<TaiKhoan>
+@{
+    ViewData["Title"] = "Tài khoản";
+    ViewData["MoTa"] = "Dữ liệu: App_Data/XML/TaiKhoan.xml — mật khẩu lưu dạng băm SHA-256";
+}
+<div class="the">
+    <div class="the-dau">
+        <h2>@Model.Count tài khoản</h2>
+        <a asp-action="Them" class="btn btn-chinh"><i class="bi bi-plus-lg me-1"></i>Tạo tài khoản</a>
+    </div>
+    <table class="table bang">
+        <thead><tr><th>Tên đăng nhập</th><th>Nhân viên</th><th>Quyền</th><th>Mật khẩu (SHA-256)</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td class="fw-semibold"><i class="bi bi-person-circle text-secondary me-1"></i>@t.TenDangNhap</td>
+                <td><span class="ma">@t.MaNV</span> · @t.HoTen</td>
+                <td>@if (t.Quyen == "Admin") { <span class="nhan nhan-do">Admin</span> } else { <span class="nhan nhan-lam">Nhân viên</span> }</td>
+                <td class="text-secondary small ma" style="font-weight:400">@t.MatKhau[..16]…</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Sua" asp-route-id="@t.TenDangNhap" class="btn btn-sm btn-icon btn-outline-secondary" title="Sửa"><i class="bi bi-pencil"></i></a>
+                    @if (t.TenDangNhap != User.Identity?.Name)
+                    {
+                        <partial name="_XoaNut" model='("Xoa", t.TenDangNhap, "tài khoản " + t.TenDangNhap)' />
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

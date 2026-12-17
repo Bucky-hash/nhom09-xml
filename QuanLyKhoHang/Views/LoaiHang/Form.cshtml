@@ -1,0 +1,35 @@
+@model LoaiHang
+@{
+    bool laSua = ViewBag.LaSua == true;
+    ViewData["Title"] = laSua ? "Sửa loại hàng" : "Thêm loại hàng";
+    ViewData["MoTa"] = "Dữ liệu được kiểm tra theo LoaiHang.xsd trước khi ghi vào LoaiHang.xml";
+}
+<div class="the" style="max-width:720px">
+    <div class="the-than">
+        <form asp-action="@(laSua ? "Sua" : "Them")" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="MaLoai" class="form-label"></label>
+                    <input asp-for="MaLoai" class="form-control" readonly />
+                    <div class="form-text">@(laSua ? "Không sửa mã" : "Mã tự sinh")</div>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="TenLoai" class="form-label"></label>
+                    <input asp-for="TenLoai" class="form-control" />
+                    <span asp-validation-for="TenLoai" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="MoTa" class="form-label"></label>
+                    <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="MoTa" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-chinh"><i class="bi bi-check2 me-1"></i>Lưu</button>
+                <a asp-action="Index" class="btn btn-light ms-2">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

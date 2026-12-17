@@ -1,0 +1,5 @@
+@model (string Action, string Id, string Ten)
+<form asp-action="@Model.Action" asp-route-id="@Model.Id" method="post" class="d-inline"
+      onsubmit="return confirm('Bạn chắc chắn muốn xóa @Model.Ten?');">
+    <button class="btn btn-sm btn-icon btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+</form>

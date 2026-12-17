@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>QuanLyKhoHang</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Thư viện kết nối SQL Server (Visual Studio tự tải từ NuGet khi Build) -->
+  <ItemGroup Condition="'$(KhongSql)' != 'true'">
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
+  <!-- Chỉ dùng khi build ở máy không có mạng NuGet: dotnet build -p:KhongSql=true -->
+  <PropertyGroup Condition="'$(KhongSql)' == 'true'">
+    <DefineConstants>$(DefineConstants);KHONG_SQL</DefineConstants>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachNhanVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/NhanVien.xsd">
+  <NhanVien>
+    <MaNV>NV01</MaNV>
+    <HoTen>Trần Minh Quân</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1990-05-12</NgaySinh>
+    <SoDienThoai>0905111222</SoDienThoai>
+    <DiaChi>12 Lê Duẩn, Hải Châu, Đà Nẵng</DiaChi>
+    <ChucVu>Quản lý kho</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV02</MaNV>
+    <HoTen>Lê Thị Thu Hà</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1996-09-03</NgaySinh>
+    <SoDienThoai>0914333444</SoDienThoai>
+    <DiaChi>56 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng</DiaChi>
+    <ChucVu>Thủ kho</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV03</MaNV>
+    <HoTen>Phạm Văn Đức</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1998-02-20</NgaySinh>
+    <SoDienThoai>0935555666</SoDienThoai>
+    <DiaChi>89 Điện Biên Phủ, Thanh Khê, Đà Nẵng</DiaChi>
+    <ChucVu>Nhân viên kho</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV04</MaNV>
+    <HoTen>Võ Ngọc Ánh</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>2000-11-15</NgaySinh>
+    <SoDienThoai>0987777888</SoDienThoai>
+    <DiaChi>23 Hoàng Diệu, Hải Châu, Đà Nẵng</DiaChi>
+    <ChucVu>Nhân viên kho</ChucVu>
+  </NhanVien>
+</DanhSachNhanVien>

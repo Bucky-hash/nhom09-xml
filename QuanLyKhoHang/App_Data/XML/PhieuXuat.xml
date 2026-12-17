@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachPhieuXuat xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/PhieuXuat.xsd">
+  <PhieuXuat>
+    <MaPX>PX001</MaPX>
+    <NgayXuat>2026-10-12</NgayXuat>
+    <MaNV>NV03</MaNV>
+    <NoiNhan>Cửa hàng số 1 - 78 Hùng Vương</NoiNhan>
+    <GhiChu>Xuất bán lẻ</GhiChu>
+  </PhieuXuat>
+  <PhieuXuat>
+    <MaPX>PX002</MaPX>
+    <NgayXuat>2026-10-20</NgayXuat>
+    <MaNV>NV04</MaNV>
+    <NoiNhan>Cửa hàng số 2 - 15 Nguyễn Lương Bằng</NoiNhan>
+    <GhiChu>Xuất bổ sung quầy</GhiChu>
+  </PhieuXuat>
+  <PhieuXuat>
+    <MaPX>PX003</MaPX>
+    <NgayXuat>2026-11-08</NgayXuat>
+    <MaNV>NV03</MaNV>
+    <NoiNhan>Công ty TNHH ABC - khách sỉ</NoiNhan>
+    <GhiChu>Xuất theo đơn đặt hàng</GhiChu>
+  </PhieuXuat>
+  <PhieuXuat>
+    <MaPX>PX004</MaPX>
+    <NgayXuat>2026-11-20</NgayXuat>
+    <MaNV>NV04</MaNV>
+    <NoiNhan>Cửa hàng số 1 - 78 Hùng Vương</NoiNhan>
+    <GhiChu>Xuất hàng cuối tháng</GhiChu>
+  </PhieuXuat>
+</DanhSachPhieuXuat>

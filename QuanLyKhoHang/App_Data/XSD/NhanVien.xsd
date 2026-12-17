@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <!-- Lược đồ XSD cho file NhanVien.xml - Nhân viên -->
+  <xs:simpleType name="MaNVType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="NV[0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="HoTenType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GioiTinhType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Nam"/>
+      <xs:enumeration value="Nữ"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SoDienThoaiType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0[0-9]{9,10}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DiaChiType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ChucVuType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="50"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DanhSachNhanVien">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="NhanVien" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaNV" type="MaNVType"/>
+              <xs:element name="HoTen" type="HoTenType"/>
+              <xs:element name="GioiTinh" type="GioiTinhType"/>
+              <xs:element name="NgaySinh" type="xs:date"/>
+              <xs:element name="SoDienThoai" type="SoDienThoaiType"/>
+              <xs:element name="DiaChi" type="DiaChiType"/>
+              <xs:element name="ChucVu" type="ChucVuType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Ràng buộc khóa chính: không được trùng -->
+    <xs:key name="PK_NhanVien">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="MaNV"/>
+    </xs:key>
+  </xs:element>
+</xs:schema>

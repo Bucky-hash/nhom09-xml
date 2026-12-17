@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachPhieuNhap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/PhieuNhap.xsd">
+  <PhieuNhap>
+    <MaPN>PN001</MaPN>
+    <NgayNhap>2026-10-02</NgayNhap>
+    <MaNCC>NCC01</MaNCC>
+    <MaNV>NV02</MaNV>
+    <GhiChu>Nhập hàng điện tử đầu tháng 10</GhiChu>
+  </PhieuNhap>
+  <PhieuNhap>
+    <MaPN>PN002</MaPN>
+    <NgayNhap>2026-10-05</NgayNhap>
+    <MaNCC>NCC02</MaNCC>
+    <MaNV>NV02</MaNV>
+    <GhiChu>Nhập đồ gia dụng</GhiChu>
+  </PhieuNhap>
+  <PhieuNhap>
+    <MaPN>PN003</MaPN>
+    <NgayNhap>2026-10-10</NgayNhap>
+    <MaNCC>NCC03</MaNCC>
+    <MaNV>NV03</MaNV>
+    <GhiChu>Nhập văn phòng phẩm quý IV</GhiChu>
+  </PhieuNhap>
+  <PhieuNhap>
+    <MaPN>PN004</MaPN>
+    <NgayNhap>2026-10-18</NgayNhap>
+    <MaNCC>NCC04</MaNCC>
+    <MaNV>NV03</MaNV>
+    <GhiChu>Nhập thực phẩm và đồ uống</GhiChu>
+  </PhieuNhap>
+  <PhieuNhap>
+    <MaPN>PN005</MaPN>
+    <NgayNhap>2026-11-03</NgayNhap>
+    <MaNCC>NCC01</MaNCC>
+    <MaNV>NV02</MaNV>
+    <GhiChu>Bổ sung hàng điện tử</GhiChu>
+  </PhieuNhap>
+</DanhSachPhieuNhap>

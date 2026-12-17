@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachLoaiHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/LoaiHang.xsd">
+  <LoaiHang>
+    <MaLoai>LH01</MaLoai>
+    <TenLoai>Thiết bị điện tử</TenLoai>
+    <MoTa>Điện thoại, máy tính, phụ kiện điện tử</MoTa>
+  </LoaiHang>
+  <LoaiHang>
+    <MaLoai>LH02</MaLoai>
+    <TenLoai>Đồ gia dụng</TenLoai>
+    <MoTa>Nồi cơm, quạt, ấm siêu tốc, đồ dùng nhà bếp</MoTa>
+  </LoaiHang>
+  <LoaiHang>
+    <MaLoai>LH03</MaLoai>
+    <TenLoai>Văn phòng phẩm</TenLoai>
+    <MoTa>Giấy, bút, sổ, dụng cụ văn phòng</MoTa>
+  </LoaiHang>
+  <LoaiHang>
+    <MaLoai>LH04</MaLoai>
+    <TenLoai>Thực phẩm khô</TenLoai>
+    <MoTa>Mì, gạo, đường, gia vị đóng gói</MoTa>
+  </LoaiHang>
+  <LoaiHang>
+    <MaLoai>LH05</MaLoai>
+    <TenLoai>Đồ uống</TenLoai>
+    <MoTa>Nước suối, nước ngọt, cà phê đóng gói</MoTa>
+  </LoaiHang>
+</DanhSachLoaiHang>

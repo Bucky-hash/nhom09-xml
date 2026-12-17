@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <!-- Lược đồ XSD cho file ChiTietPhieuXuat.xml - Chi tiết phiếu xuất -->
+  <xs:simpleType name="MaPXType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PX[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaHangType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="HH[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TienType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DanhSachChiTietPhieuXuat">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ChiTietPhieuXuat" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaPX" type="MaPXType"/>
+              <xs:element name="MaHang" type="MaHangType"/>
+              <xs:element name="SoLuong" type="xs:positiveInteger"/>
+              <xs:element name="DonGiaXuat" type="TienType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Ràng buộc khóa chính: không được trùng -->
+    <xs:key name="PK_ChiTietPhieuXuat">
+      <xs:selector xpath="ChiTietPhieuXuat"/>
+      <xs:field xpath="MaPX"/>
+      <xs:field xpath="MaHang"/>
+    </xs:key>
+  </xs:element>
+</xs:schema>

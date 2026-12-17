@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <!-- Lược đồ XSD cho file PhieuXuat.xml - Phiếu xuất kho -->
+  <xs:simpleType name="MaPXType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PX[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaNVType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="NV[0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NoiNhanType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GhiChuType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="0"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DanhSachPhieuXuat">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="PhieuXuat" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaPX" type="MaPXType"/>
+              <xs:element name="NgayXuat" type="xs:date"/>
+              <xs:element name="MaNV" type="MaNVType"/>
+              <xs:element name="NoiNhan" type="NoiNhanType"/>
+              <xs:element name="GhiChu" type="GhiChuType" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Ràng buộc khóa chính: không được trùng -->
+    <xs:key name="PK_PhieuXuat">
+      <xs:selector xpath="PhieuXuat"/>
+      <xs:field xpath="MaPX"/>
+    </xs:key>
+  </xs:element>
+</xs:schema>

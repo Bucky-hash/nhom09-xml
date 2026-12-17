@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachHangHoa xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/HangHoa.xsd">
+  <HangHoa>
+    <MaHang>HH001</MaHang>
+    <TenHang>Tai nghe Bluetooth Sony WH-CH520</TenHang>
+    <MaLoai>LH01</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>1290000</DonGia>
+    <SoLuongTon>12</SoLuongTon>
+    <MucTonToiThieu>5</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH002</MaHang>
+    <TenHang>Chuột không dây Logitech M331</TenHang>
+    <MaLoai>LH01</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>390000</DonGia>
+    <SoLuongTon>35</SoLuongTon>
+    <MucTonToiThieu>10</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH003</MaHang>
+    <TenHang>Bàn phím cơ Akko 3068B</TenHang>
+    <MaLoai>LH01</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>1590000</DonGia>
+    <SoLuongTon>3</SoLuongTon>
+    <MucTonToiThieu>5</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH004</MaHang>
+    <TenHang>Sạc dự phòng Anker 10000mAh</TenHang>
+    <MaLoai>LH01</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>590000</DonGia>
+    <SoLuongTon>15</SoLuongTon>
+    <MucTonToiThieu>8</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH005</MaHang>
+    <TenHang>Nồi cơm điện Sharp 1.8L</TenHang>
+    <MaLoai>LH02</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>990000</DonGia>
+    <SoLuongTon>3</SoLuongTon>
+    <MucTonToiThieu>5</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH006</MaHang>
+    <TenHang>Ấm siêu tốc Sunhouse 1.7L</TenHang>
+    <MaLoai>LH02</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>290000</DonGia>
+    <SoLuongTon>12</SoLuongTon>
+    <MucTonToiThieu>10</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH007</MaHang>
+    <TenHang>Quạt đứng Senko DH1600</TenHang>
+    <MaLoai>LH02</MaLoai>
+    <DonViTinh>Cái</DonViTinh>
+    <DonGia>450000</DonGia>
+    <SoLuongTon>8</SoLuongTon>
+    <MucTonToiThieu>5</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH008</MaHang>
+    <TenHang>Giấy in Double A A4 70gsm</TenHang>
+    <MaLoai>LH03</MaLoai>
+    <DonViTinh>Ram</DonViTinh>
+    <DonGia>85000</DonGia>
+    <SoLuongTon>15</SoLuongTon>
+    <MucTonToiThieu>20</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH009</MaHang>
+    <TenHang>Bút bi Thiên Long TL-027</TenHang>
+    <MaLoai>LH03</MaLoai>
+    <DonViTinh>Hộp</DonViTinh>
+    <DonGia>60000</DonGia>
+    <SoLuongTon>50</SoLuongTon>
+    <MucTonToiThieu>15</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH010</MaHang>
+    <TenHang>Sổ lò xo Campus A5</TenHang>
+    <MaLoai>LH03</MaLoai>
+    <DonViTinh>Quyển</DonViTinh>
+    <DonGia>25000</DonGia>
+    <SoLuongTon>40</SoLuongTon>
+    <MucTonToiThieu>30</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH011</MaHang>
+    <TenHang>Mì Hảo Hảo tôm chua cay</TenHang>
+    <MaLoai>LH04</MaLoai>
+    <DonViTinh>Thùng</DonViTinh>
+    <DonGia>115000</DonGia>
+    <SoLuongTon>25</SoLuongTon>
+    <MucTonToiThieu>20</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH012</MaHang>
+    <TenHang>Gạo ST25 túi 5kg</TenHang>
+    <MaLoai>LH04</MaLoai>
+    <DonViTinh>Túi</DonViTinh>
+    <DonGia>185000</DonGia>
+    <SoLuongTon>10</SoLuongTon>
+    <MucTonToiThieu>15</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH013</MaHang>
+    <TenHang>Đường tinh luyện Biên Hòa 1kg</TenHang>
+    <MaLoai>LH04</MaLoai>
+    <DonViTinh>Gói</DonViTinh>
+    <DonGia>28000</DonGia>
+    <SoLuongTon>50</SoLuongTon>
+    <MucTonToiThieu>25</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH014</MaHang>
+    <TenHang>Nước suối Lavie 500ml</TenHang>
+    <MaLoai>LH05</MaLoai>
+    <DonViTinh>Thùng</DonViTinh>
+    <DonGia>95000</DonGia>
+    <SoLuongTon>30</SoLuongTon>
+    <MucTonToiThieu>20</MucTonToiThieu>
+  </HangHoa>
+  <HangHoa>
+    <MaHang>HH015</MaHang>
+    <TenHang>Cà phê G7 hòa tan 3in1</TenHang>
+    <MaLoai>LH05</MaLoai>
+    <DonViTinh>Hộp</DonViTinh>
+    <DonGia>52000</DonGia>
+    <SoLuongTon>30</SoLuongTon>
+    <MucTonToiThieu>20</MucTonToiThieu>
+  </HangHoa>
+</DanhSachHangHoa>

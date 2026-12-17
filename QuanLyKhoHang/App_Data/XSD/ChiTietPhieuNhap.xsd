@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <!-- Lược đồ XSD cho file ChiTietPhieuNhap.xml - Chi tiết phiếu nhập -->
+  <xs:simpleType name="MaPNType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PN[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MaHangType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="HH[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TienType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DanhSachChiTietPhieuNhap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ChiTietPhieuNhap" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaPN" type="MaPNType"/>
+              <xs:element name="MaHang" type="MaHangType"/>
+              <xs:element name="SoLuong" type="xs:positiveInteger"/>
+              <xs:element name="DonGiaNhap" type="TienType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Ràng buộc khóa chính: không được trùng -->
+    <xs:key name="PK_ChiTietPhieuNhap">
+      <xs:selector xpath="ChiTietPhieuNhap"/>
+      <xs:field xpath="MaPN"/>
+      <xs:field xpath="MaHang"/>
+    </xs:key>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachNhaCungCap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../XSD/NhaCungCap.xsd">
+  <NhaCungCap>
+    <MaNCC>NCC01</MaNCC>
+    <TenNCC>Công ty TNHH Điện tử Miền Trung</TenNCC>
+    <DiaChi>45 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChi>
+    <SoDienThoai>02363812345</SoDienThoai>
+    <Email>lienhe@dientumientrung.vn</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC02</MaNCC>
+    <TenNCC>Công ty CP Gia dụng Sơn Trà</TenNCC>
+    <DiaChi>120 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+    <SoDienThoai>02363955678</SoDienThoai>
+    <Email>sales@giadungsontra.vn</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC03</MaNCC>
+    <TenNCC>Nhà sách và VPP Hòa Khánh</TenNCC>
+    <DiaChi>210 Âu Cơ, Liên Chiểu, Đà Nẵng</DiaChi>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <Email>vpphoakhanh@gmail.com</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC04</MaNCC>
+    <TenNCC>Công ty Thực phẩm Sông Hàn</TenNCC>
+    <DiaChi>18 Bạch Đằng, Hải Châu, Đà Nẵng</DiaChi>
+    <SoDienThoai>0935222333</SoDienThoai>
+    <Email>kinhdoanh@songhanfood.vn</Email>
+  </NhaCungCap>
+</DanhSachNhaCungCap>
